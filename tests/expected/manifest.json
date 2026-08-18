@@ -1,0 +1,336 @@
+{
+ "note": "Expected values copied from formula_map.md (Excel cached values). Tolerances follow the precision at which each value is printed in that document.",
+ "alternatives": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6",
+  "A7",
+  "A8",
+  "A9",
+  "A10",
+  "A11"
+ ],
+ "criteria": [
+  "Laikas",
+  "Energinis efektyvumas",
+  "Funkcionalumas",
+  "Patvarumas",
+  "Komfortas",
+  "Estetika",
+  "Poveikis aplinkai",
+  "Investiciju graza",
+  "Prieziura"
+ ],
+ "methods": {
+  "weights": {
+   "module": "src.weights",
+   "call": "run(expert_ranks)",
+   "stages": [
+    {
+     "stage": "rank_sums",
+     "file": "weights__rank_sums.csv",
+     "kind": "vector",
+     "index": "criteria",
+     "compare": "exact",
+     "source": "formula_map.md Stage 0 table, column 'Rank sum S_i' (exact integers)"
+    },
+    {
+     "stage": "consensus_rank",
+     "file": "weights__consensus_rank.csv",
+     "kind": "vector",
+     "index": "criteria",
+     "compare": "exact",
+     "source": "formula_map.md Stage 0 table, column 'Consensus rank' (exact integers)"
+    },
+    {
+     "stage": "weights",
+     "file": "weights__weights.csv",
+     "kind": "vector",
+     "index": "criteria",
+     "compare": "rtol",
+     "rtol": 1e-12,
+     "source": "extraction weights.csv column Weight_qj (full float64 precision; identical to the 11-dp Stage 0 table)"
+    }
+   ]
+  },
+  "copras": {
+   "module": "src.copras",
+   "call": "run(matrix, weights, flags)",
+   "stages": [
+    {
+     "stage": "weighted_normalized",
+     "file": "copras__weighted_normalized.csv",
+     "kind": "matrix",
+     "compare": "printed",
+     "source": "formula_map.md Stage C1 table (6 significant figures)"
+    },
+    {
+     "stage": "s_plus",
+     "file": "copras__s_plus.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Stage C2 row 30 (6 significant figures)"
+    },
+    {
+     "stage": "s_minus",
+     "file": "copras__s_minus.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Stage C2 row 31 (6 significant figures)"
+    },
+    {
+     "stage": "q_components",
+     "file": "copras__q_components.csv",
+     "kind": "vector",
+     "index": "components",
+     "compare": "printed",
+     "optional": true,
+     "source": "formula_map.md Stage C3 prose (6 significant figures)"
+    },
+    {
+     "stage": "q",
+     "file": "copras__q.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Validation targets, row 'COPRAS Q' (10 significant figures)"
+    },
+    {
+     "stage": "nj",
+     "file": "copras__nj.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Validation targets, row 'COPRAS Nj' (10 significant figures)"
+    },
+    {
+     "stage": "rank",
+     "file": "copras__rank.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "exact",
+     "source": "formula_map.md Validation targets, row 'COPRAS rank' (exact integers)"
+    }
+   ]
+  },
+  "topsis": {
+   "module": "src.topsis",
+   "call": "run(matrix, weights, flags)",
+   "stages": [
+    {
+     "stage": "normalized",
+     "file": "topsis__normalized.csv",
+     "kind": "matrix",
+     "compare": "printed",
+     "source": "formula_map.md Stage T1 table (6 significant figures)"
+    },
+    {
+     "stage": "weighted",
+     "file": "topsis__weighted.csv",
+     "kind": "matrix",
+     "compare": "printed",
+     "source": "formula_map.md Stage T2 table (6 significant figures)"
+    },
+    {
+     "stage": "ideal_best",
+     "file": "topsis__ideal_best.csv",
+     "kind": "vector",
+     "index": "criteria",
+     "compare": "printed",
+     "source": "formula_map.md Stage T3 column R (6 significant figures)"
+    },
+    {
+     "stage": "ideal_worst",
+     "file": "topsis__ideal_worst.csv",
+     "kind": "vector",
+     "index": "criteria",
+     "compare": "printed",
+     "source": "formula_map.md Stage T3 column S (6 significant figures)"
+    },
+    {
+     "stage": "s_plus",
+     "file": "topsis__s_plus.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Stage T4 row 65, SQUARED Euclidean distance, no sqrt (6 significant figures)"
+    },
+    {
+     "stage": "s_minus",
+     "file": "topsis__s_minus.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Stage T4 row 66, SQUARED Euclidean distance, no sqrt (6 significant figures)"
+    },
+    {
+     "stage": "closeness",
+     "file": "topsis__closeness.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Validation targets, row 'TOPSIS C (squared-distance)' (10 significant figures)"
+    },
+    {
+     "stage": "rank",
+     "file": "topsis__rank.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "exact",
+     "source": "formula_map.md Validation targets, row 'TOPSIS rank' (exact integers)"
+    }
+   ]
+  },
+  "waspas": {
+   "module": "src.waspas",
+   "call": "run(matrix, weights, flags)",
+   "stages": [
+    {
+     "stage": "normalized",
+     "file": "waspas__normalized.csv",
+     "kind": "matrix",
+     "compare": "printed",
+     "source": "formula_map.md Stage W1 table (6 significant figures)"
+    },
+    {
+     "stage": "wsm",
+     "file": "waspas__wsm.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Validation targets, row 'WASPAS WSM' (10 significant figures)"
+    },
+    {
+     "stage": "powers",
+     "file": "waspas__powers.csv",
+     "kind": "matrix",
+     "compare": "printed",
+     "source": "formula_map.md Stage W3 table rows 126-134 (6 significant figures)"
+    },
+    {
+     "stage": "wpm",
+     "file": "waspas__wpm.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Validation targets, row 'WASPAS WPM' (10 significant figures)"
+    },
+    {
+     "stage": "q",
+     "file": "waspas__q.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "printed",
+     "source": "formula_map.md Validation targets, row 'WASPAS Q' (10 significant figures)"
+    },
+    {
+     "stage": "rank",
+     "file": "waspas__rank.csv",
+     "kind": "vector",
+     "index": "alternatives",
+     "compare": "exact",
+     "source": "formula_map.md Validation targets, row 'WASPAS rank' (exact integers)"
+    }
+   ]
+  }
+ },
+ "extra_checks": {
+  "note": "Checks beyond the per-stage tables, mirroring the full validation of the workbook: stage-0 scalar quantities derived from the returned stages, the input matrix as transcribed from the sheet, the final per-alternative outputs at full cached precision (formula_map.md, Validation targets), and the SAW cross-check (WASPAS WSM ranks equal the SAW ranks of rows 84-85). q_components is tallied as its three sub-steps. Total tally: 41 checks.",
+  "weights_scalars": {
+   "mean_rank_sum": {
+    "value": 50,
+    "compare": "exact",
+    "source": "Experts!N13"
+   },
+   "sumsq_deviations": {
+    "value": 5332,
+    "compare": "exact",
+    "source": "Experts!Q13"
+   },
+   "kendall_w": {
+    "value": 0.888667,
+    "compare": "printed",
+    "source": "Experts!Q14"
+   },
+   "weight_sum": {
+    "value": 1,
+    "compare": "default",
+    "source": "sum of Experts!R3:R11"
+   }
+  },
+  "input": {
+   "file": "input__decision_matrix.csv",
+   "kind": "matrix",
+   "compare": "exact",
+   "source": "formula_map.md Stage 1, D5:N13"
+  },
+  "finals": [
+   {
+    "file": "final__copras_q.csv",
+    "method": "copras",
+    "key": "q",
+    "label": "COPRAS Q"
+   },
+   {
+    "file": "final__copras_nj.csv",
+    "method": "copras",
+    "key": "nj",
+    "label": "COPRAS Nj"
+   },
+   {
+    "file": "final__copras_rank.csv",
+    "method": "copras",
+    "key": "rank",
+    "label": "COPRAS rank"
+   },
+   {
+    "file": "final__topsis_c.csv",
+    "method": "topsis",
+    "key": "closeness",
+    "label": "TOPSIS C"
+   },
+   {
+    "file": "final__topsis_rank.csv",
+    "method": "topsis",
+    "key": "rank",
+    "label": "TOPSIS rank"
+   },
+   {
+    "file": "final__waspas_wsm.csv",
+    "method": "waspas",
+    "key": "wsm",
+    "label": "WASPAS WSM"
+   },
+   {
+    "file": "final__waspas_wpm.csv",
+    "method": "waspas",
+    "key": "wpm",
+    "label": "WASPAS WPM"
+   },
+   {
+    "file": "final__waspas_q.csv",
+    "method": "waspas",
+    "key": "q",
+    "label": "WASPAS Q"
+   },
+   {
+    "file": "final__waspas_rank.csv",
+    "method": "waspas",
+    "key": "rank",
+    "label": "WASPAS rank"
+   }
+  ],
+  "cross_checks": [
+   {
+    "file": "final__saw_rank.csv",
+    "label": "WASPAS WSM ranks equal SAW ranks",
+    "source": "formula_map.md SAW interlude, rows 84-85"
+   }
+  ]
+ }
+}

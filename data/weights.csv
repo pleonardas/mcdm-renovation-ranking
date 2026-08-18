@@ -1,0 +1,10 @@
+Criterion,English,MinMax,RankSum_Sj,ConsensusRank,Weight_qj,ExcelCell
+Laikas,Time,Min,24,2,0.05333333333333334,Experts!R3
+Energinis efektyvumas,Energy efficiency,Max,85,9,0.18888888888888888,Experts!R4
+Funkcionalumas,Functionality,Max,54,5,0.12,Experts!R5
+Patvarumas,Durability,Max,67,7,0.14888888888888888,Experts!R6
+Komfortas,Comfort,Max,30,3,0.06666666666666667,Experts!R7
+Estetika,Aesthetics,Max,60,6,0.13333333333333333,Experts!R8
+Poveikis aplinkai,Environmental impact,Max,11,1,0.024444444444444446,Experts!R9
+Investiciju graza,Return on investment,Max,81,8,0.18,Experts!R10
+Prieziura,Maintenance,Min,38,4,0.08444444444444445,Experts!R11

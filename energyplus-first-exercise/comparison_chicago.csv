@@ -1,0 +1,5 @@
+Quantity,Baseline [kWh],Variant [kWh],Saving [kWh],Saving [%]
+Heating (natural gas),15119,6414,8706,57.6
+Cooling (electricity),3592,3547,44,1.2
+Fans (electricity),1264,1036,228,18.0
+Total site energy,24342,15358,8983,36.9
